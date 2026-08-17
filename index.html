@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special surprise for My princess👑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Reem+Kufi:wght@500&family=Aref+Ruqaa:wght@700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --accent-pink: #ff758f;
+            --soft-gold: #ffb3c1;
+            --text-dark: #59253e;
+            --muted-pink: #c9184a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: radial-gradient(circle at 50% 50%, #fff0f3 0%, #ffe5ec 100%);
+        }
+
+        /* ---------------- زينة الاحتفال ---------------- */
+        .bunting-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .flag {
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 40px solid #ff758f;
+            animation: swing 2s ease-in-out infinite alternate;
+            transform-origin: top center;
+        }
+
+        .flag:nth-child(2n) { border-top-color: #ffb3c1; animation-delay: 0.3s; }
+        .flag:nth-child(3n) { border-top-color: #ff4d6d; animation-delay: 0.6s; }
+        .flag:nth-child(4n) { border-top-color: #ff8fa3; animation-delay: 0.9s; }
+
+        @keyframes swing {
+            0% { transform: rotate(-8deg); }
+            100% { transform: rotate(8deg); }
+        }
+
+        /* تساقط بتلات الورد والشرائط */
+        .petal {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall 8s linear infinite;
+            font-size: 1.5rem;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ---------------- شاشة القفل ---------------- */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .lock-container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 117, 143, 0.2);
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(201, 24, 74, 0.1);
+            max-width: 350px;
+            width: 90%;
+        }
+
+        .lock-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--accent-pink);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .lock-title {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .lock-subtitle {
+            color: var(--muted-pink);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .passcode-dots {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-pink);
+            transition: background 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: var(--accent-pink);
+            box-shadow: 0 0 10px var(--accent-pink);
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+        }
+
+        .key {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 117, 143, 0.2);
+            color: var(--text-dark);
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            font-weight: bold;
+        }
+
+        .key:active {
+            background: var(--accent-pink);
+            color: white;
+            transform: scale(0.9);
+        }
+
+        /* ---------------- المغلف المغلق ---------------- */
+        #envelope-container {
+            display: none;
+            z-index: 10;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #ffccd5;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 15px 35px rgba(201, 24, 74, 0.15);
+            transition: transform 0.5s ease;
+            overflow: visible;
+        }
+
+        /* الغطاء العلوي المثلث (مغلق لأسفل) */
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #ffb3c1;
+            transform-origin: top;
+            transition: transform 0.6s ease 0.3s, z-index 0.1s ease 0.3s;
+            z-index: 5; /* يغطي الورقة بالكامل */
+        }
+
+        .envelope.open:before {
+            transform: rotateX(180deg);
+            z-index: 1; /* ينطوي للخلف عند الفتح */
+        }
+
+        /* الجوانب الداخلية للمغلف */
+        .envelope:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #ffa6b9;
+            border-right: 150px solid #ffa6b9;
+            border-top: 100px solid transparent;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 3;
+        }
+
+        /* الختم الشمعي على غطاء الظرف المغلق */
+        .wax-seal {
+            position: absolute;
+            top: 85px;
+            left: 130px;
+            width: 42px;
+            height: 42px;
+            background: var(--muted-pink);
+            border-radius: 50%;
+            z-index: 6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .envelope.open .wax-seal {
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        .envelope-paper {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            width: 260px;
+            height: 160px;
+            background: #fffdfa;
+            color: var(--text-dark);
+            padding: 20px;
+            border-radius: 8px;
+            z-index: 2;
+            transition: transform 0.8s ease 0.8s;
+            text-align: center;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+            border: 1px dashed var(--soft-gold);
+        }
+
+        .envelope.open .envelope-paper {
+            transform: translateY(-110px);
+            z-index: 4;
+        }
+
+        /* ---------------- المحتوى الرئيسي ---------------- */
+        #main-content {
+            display: none;
+            width: 90%;
+            max-width: 480px;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1s ease;
+            margin: 20px 0;
+        }
+
+        .main-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 30px;
+            border: 2px solid rgba(255, 117, 143, 0.15);
+            box-shadow: 0 20px 45px rgba(201, 24, 74, 0.08);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: -50px auto 15px auto;
+            border-radius: 50%;
+            border: 4px solid var(--accent-pink);
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255, 117, 143, 0.3);
+            background: white;
+        }
+
+        .avatar-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .tab-buttons {
+            display: none;
+            justify-content: space-around;
+            margin: 25px 0 15px 0;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 5px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 117, 143, 0.1);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            padding: 10px 14px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-pink);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 117, 143, 0.2);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+            min-height: 250px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---------------- تصميم التورتة (Birthday Cake) ---------------- */
+        .cake-container {
+            margin: 20px auto;
+            width: 210px;
+            height: 180px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-container:hover {
+            transform: scale(1.03);
+        }
+
+        .cake-layer {
+            position: absolute;
+            width: 100%;
+            border-radius: 15px 15px 0 0;
+            box-shadow: inset 0 5px 10px rgba(255,255,255,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .layer-bottom {
+            bottom: 0;
+            height: 60px;
+            background: #ff758f;
+            border-bottom: 5px solid #c9184a;
+        }
+
+        .layer-middle {
+            bottom: 55px;
+            width: 85%;
+            left: 7.5%;
+            height: 50px;
+            background: #ffb3c1;
+        }
+
+        .layer-top {
+            bottom: 100px;
+            width: 65%;
+            left: 17.5%;
+            height: 45px;
+            background: #fff0f3;
+            border-top: 4px solid #ff758f;
+        }
+
+        .candles {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .candle {
+            width: 8px;
+            height: 28px;
+            background: repeating-linear-gradient(45deg, #ff758f, #ff758f 5px, #ffffff 5px, #ffffff 10px);
+            position: relative;
+            border-radius: 3px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 14px;
+            background: #ffb703;
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 10px #ffb703, 0 0 20px #fb8500;
+            animation: flicker 0.6s infinite alternate;
+        }
+
+        .flame.off {
+            display: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.15); }
+        }
+
+        /* ---------------- الصور والموسيقى ---------------- */
+        .photo-polaroid {
+            background: white;
+            padding: 12px 12px 30px 12px;
+            color: #4a1c30;
+            transform: rotate(2deg);
+            box-shadow: 0 10px 25px rgba(201, 24, 74, 0.1);
+            margin: 20px auto;
+            max-width: 230px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .photo-polaroid:before {
+            content: '🌸';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+
+        .photo-polaroid img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .music-player {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 117, 143, 0.2);
+            border-radius: 20px;
+            padding: 15px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .music-disk {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffccd5 40%, #ff758f 100%);
+            border: 3px solid white;
+            animation: spin 3s linear infinite;
+            animation-play-state: paused;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .music-disk.playing {
+            animation-play-state: running;
+        }
+
+        .track-info {
+            flex-grow: 1;
+            text-align: right;
+        }
+
+        .play-btn {
+            background: var(--accent-pink);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(255, 117, 143, 0.3);
+        }
+
+        .song-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .song-section h3 {
+            color: #ff758f;
+            margin-bottom: 15px;
+        }
+
+        .song-section a {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #ff758f;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .song-section a:hover {
+            transform: scale(1.05);
+        }
+
+        .scratch-card {
+            background: #ffe5ec;
+            border-radius: 20px;
+            height: 130px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px dashed var(--accent-pink);
+        }
+
+        .scratch-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffb3c1, #ff758f);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+
+        .scratch-card.revealed .scratch-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .secret-message {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            padding: 15px;
+            font-family: 'Reem Kufi', sans-serif;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- أعلام وزينة الاحتفال -->
+    <div class="bunting-container">
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+    </div>
+
+    <!-- خلفية الورد المتساقط -->
+    <div id="flower-container"></div>
+
+    <!-- 1. شاشة القفل -->
+    <div id="lock-screen">
+        <div class="lock-container">
+            <div class="lock-icon">🌸</div>
+            <div class="lock-title">A Huges ,Kisses ,and birthday wishes.</div>
+            <div class="lock-subtitle"> Enter the secret code to reveal your surprise 🎁.</div>
+            
+            <div class="passcode-dots">
+                <div class="dot" id="dot-0"></div>
+                <div class="dot" id="dot-1"></div>
+                <div class="dot" id="dot-2"></div>
+                <div class="dot" id="dot-3"></div>
+            </div>
+
+            <div class="keypad">
+                <div class="key" onclick="pressKey(3)">3</div>
+                <div class="key" onclick="pressKey(2)">2</div>
+                <div class="key" onclick="pressKey(1)">1</div>
+                <div class="key" onclick="pressKey(6)">6</div>
+                <div class="key" onclick="pressKey(5)">5</div>
+                <div class="key" onclick="pressKey(4)">4</div>
+                <div class="key" onclick="pressKey(9)">9</div>
+                <div class="key" onclick="pressKey(8)">8</div>
+                <div class="key" onclick="pressKey(7)">7</div>
+                <div class="key" onclick="clearCode()">C</div>
+                <div class="key" onclick="pressKey(0)">0</div>
+                <div class="key" style="visibility: hidden;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. المغلف التفاعلي الوردي المغلق -->
+    <div id="envelope-container" onclick="openEnvelope()">
+        <div class="envelope" id="envelope">
+            <div class="wax-seal">💖</div>
+            <div class="envelope-paper">
+                <p style="font-weight: bold; margin-bottom: 8px; color: var(--accent-pink);">✉️.Made with love, just for you</p>
+                <p style="font-size: 0.85rem; color: #8a5a73;">Tap the heart and discover a special message ❤️🎁✨</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. المحتوى الرئيسي للمفاجأة -->
+    <div id="main-content">
+        <div class="main-card">
+            <div class="avatar-container">
+                <img src="5974139465829650453_121.jpg" alt="صورة">
+            </div>
+
+            <h2 style="color: var(--accent-pink); font-family: 'Reem Kufi', sans-serif;">Every moment with you is a celebration🤍</h2>
+            <p style="color: #8a5a73; font-size: 0.9rem; margin-top: 5px;">! Don’t grow up, it’s a trap! But seriously, happy birthday to you </p>
+
+            <!-- التورتة التي تظهر في البداية -->
+            <div id="tab-cake" class="tab-content active">
+                <p id="cake-hint" style="color: var(--muted-pink); font-size: 0.9rem; font-weight: bold; margin-top: 15px;">✨ Tap the candles to blow them out and make a wish! ✨</p>
+                <div class="cake-container" onclick="extinguishCandles()">
+                    <div class="candles">
+                        <div class="candle"><div class="flame"></div></div>
+                        <div class="candle"><div class="flame"></div></div>
+                        <div class="candle"><div class="flame"></div></div>
+                    </div>
+                    <div class="cake-layer layer-top"></div>
+                    <div class="cake-layer layer-middle"></div>
+                    <div class="cake-layer layer-bottom"></div>
+                </div>
+                <p id="wish-message" style="font-size: 0.85rem; color: #8a5a73; font-weight: bold; min-height: 20px;"></p>
+            </div>
+
+            <!-- الأزرار للتنقل (تظهر تلقائياً بعد الضغط على التورتة) -->
+            <div class="tab-buttons" id="tab-navigation">
+                <button class="tab-btn active" onclick="switchTab('tab-cake', this)">🎂</button>
+                <button class="tab-btn" onclick="switchTab('tab-photo', this)">🌸</button>
+                <button class="tab-btn" onclick="switchTab('tab-music', this)">🎵</button>
+                <button class="tab-btn" onclick="switchTab('tab-secret', this)"> 💕</button>
+            </div>
+
+            <!-- تبويب الصورة -->
+            <div id="tab-photo" class="tab-content">
+                <div class="photo-polaroid">
+                    <img src="5974139465829650454_121.jpg" alt="صورة تذكارية">
+                </div>
+                <p style="font-size: 0.85rem; color: #8a5a73;">"🌷 A flower for you, on your special day "</p>
+            </div>
+
+            <!-- تبويب الموسيقى -->
+            <div id="tab-music" class="tab-content">
+                <div class="music-player">
+                    <div class="music-disk" id="music-disk">💖</div>
+                    <div class="track-info">
+                        <strong style="display:block; color: var(--text-dark);">🎧💖Press her to listen</strong>
+                       
+                    </div>
+                    <button class="play-btn" onclick="toggleMusic()">▶</button>
+                </div>
+                <audio id="bg-audio" loop>
+                    <source src="38-Michael-Riepen-Happy-Birthday(chosic.com).mp3" type="audio/mpeg">
+                </audio>
+                <div class="song-section">
+                    <h3> 🫵🏻❤️For Yassmine</h3>
+                     <span style="font-size: 0.8rem; color: #8a5a73;">🎶✨The Melody Between Us  </span> <br>
+                    <a href="https://open.spotify.com/playlist/2YVyQPEA7a3ROPMlAqKXum?si=llwRmSqVS1qGX0IPxn9Kmw&utm_source=copy-link" target="_blank">
+                        🎧💕 Tap to listen 
+                    </a>
+                </div>
+            </div>
+
+            <!-- تبويب الرسالة السرية -->
+            <div id="tab-secret" class="tab-content">
+                <div class="scratch-card" id="scratch-card" onclick="revealSecret()">
+                    <div class="scratch-overlay" id="scratch-overlay"> 💕🔓💌Tap to unlock the message</div>
+                    <div class="secret-message">
+                        <strong>💕More than the miles betweeen us</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // 1. الرمز السري
+        const CORRECT_CODE = "2137"; 
+        let currentInput = "";
+
+        function pressKey(num) {
+            if (currentInput.length < 4) {
+                currentInput += num;
+                updateDots();
+                if (currentInput.length === 4) {
+                    setTimeout(checkPasscode, 300);
+                }
+            }
+        }
+
+        function clearCode() {
+            currentInput = "";
+            updateDots();
+        }
+
+        function updateDots() {
+            for (let i = 0; i < 4; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (i < currentInput.length) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            }
+        }
+
+        function checkPasscode() {
+            if (currentInput === CORRECT_CODE) {
+                const lockScreen = document.getElementById('lock-screen');
+                lockScreen.style.opacity = '0';
+                lockScreen.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                    const envelopeContainer = document.getElementById('envelope-container');
+                    envelopeContainer.style.display = 'block';
+                }, 800);
+            } else {
+                alert(". Oops! That's not the correct code. 🔒✨Try again ");
+                clearCode();
+            }
+        }
+
+        // 2. المغلف
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            envelope.classList.add('open');
+            
+            setTimeout(() => {
+                const envContainer = document.getElementById('envelope-container');
+                envContainer.style.transition = 'opacity 0.8s';
+                envContainer.style.opacity = '0';
+                
+                setTimeout(() => {
+                    envContainer.style.display = 'none';
+                    const mainContent = document.getElementById('main-content');
+                    mainContent.style.display = 'block';
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                    }, 50);
+                }, 800);
+            }, 2000);
+        }
+
+        // 3. التبديل بين التبويبات
+        function switchTab(tabId, btnElement) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            if(btnElement) {
+                btnElement.classList.add('active');
+            }
+        }
+
+        // 4. التفاعل مع التورتة، إطفاء الشموع، وإظهار أزرار التنقل لأول مرة
+        let hasClickedCake = false;
+        function extinguishCandles() {
+            const flames = document.querySelectorAll('.flame');
+            flames.forEach(flame => flame.classList.add('off'));
+            document.getElementById('wish-message').textContent = "🎉 Make a wish! May all your dreams come true ✨🎂";
+            
+            if(!hasClickedCake) {
+                hasClickedCake = true;
+                const nav = document.getElementById('tab-navigation');
+                nav.style.display = 'flex';
+                document.getElementById('cake-hint').textContent = "✨ Wish granted! Use the buttons below to explore your surprises ✨";
+            }
+        }
+
+        // 5. الموسيقى
+        let isPlaying = false;
+        const audio = document.getElementById('bg-audio');
+        const disk = document.getElementById('music-disk');
+        
+        function toggleMusic() {
+            const btn = document.querySelector('.play-btn');
+            if (isPlaying) {
+                audio.pause();
+                disk.classList.remove('playing');
+                btn.textContent = '▶';
+            } else {
+                audio.play();
+                disk.classList.add('playing');
+                btn.textContent = '⏸';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // 6. كشف الرسالة السرية
+        function revealSecret() {
+            const card = document.getElementById('scratch-card');
+            card.classList.add('revealed');
+        }
+
+        // 7. تساقط الورد والزينة
+        function createFlowerFall() {
+            const container = document.getElementById('flower-container');
+            const flowerEmojis = ['🌸', '🌷', '🌹', '✨', '🎉', '🎈'];
+            
+            for (let i = 0; i < 35; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.innerHTML = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDelay = Math.random() * 8 + 's';
+                petal.style.fontSize = Math.random() * 15 + 15 + 'px';
+                container.appendChild(petal);
+            }
+        }
+        createFlowerFall();
+    </script>
+</body>
+</html>
